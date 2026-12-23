@@ -45,9 +45,7 @@ navLinks.querySelectorAll('a').forEach(a => {
 // ===== Typed role text =====
 const roles = [
   "Full Stack Developer",
-  "MERN Stack Engineer",
-  "AI/ML Integrator",
-  "Cloud & DevOps Enthusiast"
+  "AI Engineer"
 ];
 let roleIndex = 0, charIndex = 0, deleting = false;
 const typedEl = document.getElementById('typedRole');
