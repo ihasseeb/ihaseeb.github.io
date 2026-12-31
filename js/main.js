@@ -189,9 +189,31 @@ const sendBtn = document.getElementById('sendBtn');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   sendBtn.textContent = 'Sending...';
-  setTimeout(() => {
-    sendBtn.textContent = 'Message Sent ✓';
-    form.reset();
-    setTimeout(() => { sendBtn.textContent = 'Send Message'; }, 2500);
-  }, 1000);
+  sendBtn.disabled = true;
+
+  fetch(form.action, {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json'
+    },
+    body: new FormData(form)
+  })
+    .then(async (response) => {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === false) {
+        throw new Error(data.message || 'Unable to send the message.');
+      }
+
+      sendBtn.textContent = 'Message Sent ✓';
+      form.reset();
+    })
+    .catch(() => {
+      sendBtn.textContent = 'Try Again';
+    })
+    .finally(() => {
+      sendBtn.disabled = false;
+      setTimeout(() => {
+        sendBtn.textContent = 'Send Message';
+      }, 3000);
+    });
 });
