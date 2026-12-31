@@ -516,22 +516,27 @@
           data-aos="fade-left"
           data-aos-duration="1000"
           id="contactForm"
-          action="https://formsubmit.co/ajax/iHaseeb0085@gmail.com"
+          action="https://api.web3forms.com/submit"
           method="POST"
         >
+          <input
+            type="hidden"
+            name="access_key"
+            value="9f649c2f-93cf-45ff-8fd9-c2992179ce66"
+          />
+          <input type="hidden" name="subject" value="New Portfolio Contact Message" />
+          <input type="hidden" name="from_name" value="Haseeb Portfolio" />
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none" />
           <div class="form-row">
             <input type="text" name="name" placeholder="Your Name" required />
             <input type="email" name="email" placeholder="Your Email" required />
           </div>
-          <input type="text" name="subject" placeholder="Subject" required />
+          <input type="text" name="topic" placeholder="Subject" required />
           <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-          <input type="hidden" name="_subject" value="New Portfolio Contact Message" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display: none" />
           <button type="submit" class="btn btn-primary" id="sendBtn">
             Send Message
           </button>
+          <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>

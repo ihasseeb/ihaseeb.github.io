@@ -675,6 +675,7 @@ img { max-width: 100%; display: block; }
 }
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--purple); }
 .contact-form button { align-self: flex-start; }
+.contact-form .form-status { color: var(--text-dim); font-size: 14px; }
 
 /* ===================== Footer ===================== */
 .footer {

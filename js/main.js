@@ -183,32 +183,36 @@ document.addEventListener('keydown', (e) => {
 
 renderProjects();
 
-// ===== Contact form (demo submit) =====
-const form = document.querySelector('.contact-form');
+// ===== Contact form =====
+const form = document.getElementById('contactForm');
 const sendBtn = document.getElementById('sendBtn');
+const contactStatus = document.getElementById('contactStatus');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   sendBtn.textContent = 'Sending...';
   sendBtn.disabled = true;
+  contactStatus.textContent = '';
 
   fetch(form.action, {
     method: 'POST',
     headers: {
-      'Accept': 'application/json'
+      Accept: 'application/json'
     },
     body: new FormData(form)
   })
     .then(async (response) => {
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || data.success === false) {
+      if (!response.ok || !data.success) {
         throw new Error(data.message || 'Unable to send the message.');
       }
 
       sendBtn.textContent = 'Message Sent ✓';
+      contactStatus.textContent = 'Thanks! Your message has been sent.';
       form.reset();
     })
-    .catch(() => {
+    .catch((error) => {
       sendBtn.textContent = 'Try Again';
+      contactStatus.textContent = error.message || 'Network error. Please try again.';
     })
     .finally(() => {
       sendBtn.disabled = false;
